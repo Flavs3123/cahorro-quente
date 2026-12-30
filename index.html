@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>FlaDragon Studio — Seu universo. Suas histórias.</title>
+  <style>
+    :root{--bg:#06101f;--panel:#0c1b30;--panel2:#102641;--blue:#168cff;--cyan:#53c7ff;--text:#f4f8ff;--muted:#9db0c8;--line:rgba(135,180,225,.16)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{cursor:pointer}.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 5.5%;background:rgba(5,15,29,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+    .brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;font-weight:900;letter-spacing:.04em}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0c5eb6,#50c8ff);display:grid;place-items:center;box-shadow:0 0 24px #168cff55;font-size:21px}.brand small{display:block;color:#80bfff;font-size:9px;letter-spacing:.32em;margin-top:1px}
+    nav{display:flex;gap:27px}nav a{color:#c5d4e8;text-decoration:none;font-size:14px}nav a:hover{color:white}.actions{display:flex;gap:10px;align-items:center}.search{width:205px;background:#0b1b2e;border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:white;outline:none}.search:focus{border-color:var(--blue)}.small-btn{border:1px solid #28629a;background:#102b49;color:white;padding:10px 14px;border-radius:9px}
+    .hero{min-height:510px;padding:90px 7% 65px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 48%,#12599b66,transparent 38%),linear-gradient(90deg,#06101f 0%,#07172a 54%,#0a2b4b 100%)}
+    .hero:after{content:"";position:absolute;right:-5%;top:-30%;width:58vw;height:58vw;border:1px solid #45baff22;border-radius:50%;box-shadow:0 0 0 45px #45baff08,0 0 0 95px #45baff05}
+    .hero-content{max-width:650px;position:relative;z-index:1}.eyebrow{color:#69c5ff;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:800}.hero h1{font-size:clamp(40px,6vw,70px);line-height:1.02;margin:16px 0 18px;letter-spacing:-.045em}.hero h1 span{color:#65bfff}.hero p{color:#b8c9dc;line-height:1.7;max-width:520px;font-size:16px}.hero-buttons{display:flex;gap:12px;margin-top:27px;flex-wrap:wrap}.primary{border:0;background:linear-gradient(135deg,#0874d8,#28aaff);color:white;padding:13px 20px;border-radius:10px;font-weight:800;box-shadow:0 8px 28px #0874d844}.secondary{background:#ffffff0b;border:1px solid #ffffff35;color:white;padding:13px 20px;border-radius:10px;font-weight:700}
+    .dragon-orbit{position:absolute;right:9%;top:50%;transform:translateY(-50%);width:min(33vw,390px);aspect-ratio:1;border-radius:50%;border:1px solid #60caff55;display:grid;place-items:center;box-shadow:0 0 70px #0d8ee733,inset 0 0 60px #0d8ee722}.dragon-orbit:before,.dragon-orbit:after{content:"";position:absolute;border:1px solid #6bcaff2a;border-radius:50%;inset:25px}.dragon-orbit:after{inset:55px}.dragon-symbol{font-size:clamp(100px,17vw,190px);filter:drop-shadow(0 0 30px #168cff);transform:rotate(-12deg)}
+    main{max-width:1240px;margin:auto;padding:42px 5.5% 80px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:10px 0 22px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.22s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#258bd5;box-shadow:0 14px 35px #0005}.poster{height:300px;position:relative;display:flex;align-items:end;padding:22px;overflow:hidden;background:linear-gradient(145deg,#0d3153,#071321)}.poster:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;border:1px solid #ffffff22;top:-90px;right:-70px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff05}.poster .symbol{position:absolute;right:22px;top:36px;font-size:112px;opacity:.78;filter:drop-shadow(0 0 22px #37aaff)}.poster .poster-label{position:relative;z-index:1;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9bd8ff}.poster.fox{background:radial-gradient(circle at 72% 35%,#245b91,#101d3b 48%,#080f1e)}.poster.dragon{background:radial-gradient(circle at 72% 35%,#9b302f,#3c1424 48%,#090f1c)}.poster.sword{background:radial-gradient(circle at 72% 35%,#236e9e,#13294a 48%,#080f1c)}.card-info{padding:17px 18px 19px}.card-info h3{font-size:17px;margin:0 0 8px}.card-info p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}.card-actions{display:flex;gap:9px;margin-top:15px}.card-actions button{flex:1;border-radius:8px;padding:9px;border:1px solid #2b5d89;background:#102a46;color:white;font-size:12px}.card-actions button:first-child{background:#0876d2;border-color:#168cff;font-weight:800}
+    .notice{margin-top:45px;padding:25px 27px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(110deg,#0b2038,#0a1728);display:flex;justify-content:space-between;align-items:center;gap:20px}.notice h3{margin:0 0 6px}.notice p{margin:0;color:var(--muted);font-size:13px}.tag{color:#8bd1ff;font-size:11px;font-weight:800;letter-spacing:.13em}
+    footer{border-top:1px solid var(--line);padding:27px 5.5%;color:#8196b1;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(600px,100%);background:#0b1b30;border:1px solid #2b5d89;border-radius:17px;padding:25px;box-shadow:0 25px 80px #0009;position:relative}.close{position:absolute;right:15px;top:12px;border:0;background:transparent;color:white;font-size:25px}.modal h2{margin:4px 35px 10px 0}.modal p{color:#b4c6dc;line-height:1.65}.modal .primary{margin-top:10px}.empty{display:none;color:var(--muted);padding:20px 0}
+    @media(max-width:800px){nav{display:none}.search{width:145px}.hero{min-height:440px;padding-top:70px}.dragon-orbit{right:-12%;opacity:.38}.hero-content{max-width:570px}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:250px}}
+    @media(max-width:540px){.topbar{padding:0 4%;height:64px}.search{width:118px;padding:9px}.small-btn{display:none}.hero{padding:65px 6% 55px;min-height:430px}.hero p{font-size:14px}.dragon-orbit{right:-42%;width:80vw}.catalog{grid-template-columns:1fr;gap:15px}.poster{height:260px}main{padding-left:5%;padding-right:5%}.notice{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FlaDragon Studio - início"><span class="brand-mark">🐉</span><span>FLADRAGON<small>STUDIO</small></span></a>
+    <nav><a href="#inicio">Início</a><a href="#producoes">Produções</a><a href="#sobre">Sobre o estúdio</a></nav>
+    <div class="actions"><input id="search" class="search" type="search" placeholder="Buscar série..." aria-label="Buscar série"><button class="small-btn" id="favoritesBtn">♡ Minha lista</button></div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <div class="eyebrow">Um estúdio. Muitas histórias.</div>
+      <h1>SEU UNIVERSO.<br><span>SUAS HISTÓRIAS.</span></h1>
+      <p>Conheça as produções originais da FlaDragon Studio. Descubra novos mundos, acompanhe personagens e explore aventuras — tudo em um só lugar.</p>
+      <div class="hero-buttons"><button class="primary" onclick="document.getElementById('producoes').scrollIntoView({behavior:'smooth'})">Explorar produções&nbsp; →</button><button class="secondary" onclick="openAbout()">Conheça o estúdio</button></div>
+    </div>
+    <div class="dragon-orbit" aria-hidden="true"><div class="dragon-symbol">🐉</div></div>
+  </section>
+
+  <main>
+    <section id="producoes">
+      <div class="section-head"><div><div class="tag">CATÁLOGO OFICIAL</div><h2>Produções em destaque</h2><p>As histórias que fazem parte do universo FlaDragon.</p></div><span class="tag">03 PRODUÇÕES</span></div>
+      <div class="catalog" id="catalog">
+        <article class="card" data-title="Raposa Solitária" data-key="fox">
+          <div class="poster fox"><span class="symbol">🦊</span><span class="poster-label">FlaDragon Original</span></div>
+          <div class="card-info"><h3>Raposa Solitária</h3><p>Uma produção original da FlaDragon Studio.</p><div class="card-actions"><button onclick="openSeries('fox')">Ver detalhes</button><button onclick="toggleFavorite('fox',this)">♡ Favoritar</button></div></div>
+        </article>
+        <article class="card" data-title="Dragão Carmesim – Viagem a Tokyo" data-key="dragon">
+          <div class="poster dragon"><span class="symbol">🐉</span><span class="poster-label">FlaDragon Original</span></div>
+          <div class="card-info"><h3>Dragão Carmesim – Viagem a Tokyo</h3><p>Uma produção original da FlaDragon Studio.</p><div class="card-actions"><button onclick="openSeries('dragon')">Ver detalhes</button><button onclick="toggleFavorite('dragon',this)">♡ Favoritar</button></div></div>
+        </article>
+        <article class="card" data-title="Guardiões da Espada Lendária" data-key="sword">
+          <div class="poster sword"><span class="symbol">⚔️</span><span class="poster-label">FlaDragon Original</span></div>
+          <div class="card-info"><h3>Guardiões da Espada Lendária</h3><p>Uma produção original da FlaDragon Studio.</p><div class="card-actions"><button onclick="openSeries('sword')">Ver detalhes</button><button onclick="toggleFavorite('sword',this)">♡ Favoritar</button></div></div>
+        </article>
+      </div>
+      <p id="empty" class="empty">Nenhuma produção encontrada.</p>
+    </section>
+    <section class="notice" id="sobre"><div><div class="tag">SOBRE A FLADRAGON</div><h3>Histórias originais. Acesso gratuito.</h3><p>Uma casa para animações, séries e projetos criativos independentes.</p></div><span class="tag">SEU UNIVERSO. SUAS HISTÓRIAS.</span></section>
+  </main>
+  <footer><span>© <span id="year"></span> FlaDragon Studio. Todos os direitos reservados.</span><span>Plataforma demonstrativa · Acesso gratuito</span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeModal()">
+    <div class="modal"><button class="close" onclick="closeModal()" aria-label="Fechar">×</button><div class="tag">FLADRAGON ORIGINAL</div><h2 id="modalTitle"></h2><p id="modalText"></p><p id="modalNote"></p><button class="primary" onclick="alert('Os episódios serão disponibilizados pelo administrador quando os vídeos oficiais estiverem cadastrados.')">Episódios em breve</button></div>
+  </div>
+  <script>
+    const series={
+      fox:{title:"Raposa Solitária",description:"Uma produção original da FlaDragon Studio. Esta página poderá receber a sinopse oficial, informações dos personagens, temporadas e episódios quando esses materiais forem cadastrados."},
+      dragon:{title:"Dragão Carmesim – Viagem a Tokyo",description:"Uma produção original da FlaDragon Studio. Esta página poderá receber a sinopse oficial, informações dos personagens, temporadas e episódios quando esses materiais forem cadastrados."},
+      sword:{title:"Guardiões da Espada Lendária",description:"Uma produção original da FlaDragon Studio. Esta página poderá receber a sinopse oficial, informações dos personagens, temporadas e episódios quando esses materiais forem cadastrados."}
+    };
+    let favorites=JSON.parse(localStorage.getItem("fladragon-favorites")||"[]");
+    function openSeries(key){const item=series[key];document.getElementById("modalTitle").textContent=item.title;document.getElementById("modalText").textContent=item.description;document.getElementById("modalNote").textContent="Sinopse e episódios oficiais ainda não foram cadastrados.";document.getElementById("modalBackdrop").classList.add("open")}
+    function openAbout(){document.getElementById("modalTitle").textContent="Sobre a FlaDragon Studio";document.getElementById("modalText").textContent="A FlaDragon Studio é um estúdio independente dedicado à criação e distribuição de animações e séries originais. Nosso slogan é: Seu universo. Suas histórias.";document.getElementById("modalNote").textContent="Esta é a apresentação inicial da plataforma.";document.getElementById("modalBackdrop").classList.add("open")}
+    function closeModal(){document.getElementById("modalBackdrop").classList.remove("open")}
+    function toggleFavorite(key,button){if(favorites.includes(key)){favorites=favorites.filter(x=>x!==key);button.textContent="♡ Favoritar"}else{favorites.push(key);button.textContent="♥ Favoritado"}localStorage.setItem("fladragon-favorites",JSON.stringify(favorites))}
+    document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLocaleLowerCase("pt-BR");let count=0;document.querySelectorAll(".card").forEach(card=>{const show=card.dataset.title.toLocaleLowerCase("pt-BR").includes(q);card.style.display=show?"":"none";if(show)count++});document.getElementById("empty").style.display=count?"none":"block"});
+    document.getElementById("favoritesBtn").addEventListener("click",()=>{document.getElementById("search").value="";let count=0;document.querySelectorAll(".card").forEach(card=>{const show=favorites.includes(card.dataset.key);card.style.display=show?"":"none";if(show)count++});document.getElementById("empty").style.display=count?"none":"block";document.getElementById("producoes").scrollIntoView({behavior:"smooth"})});
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+  </script>
+</body>
+</html>
